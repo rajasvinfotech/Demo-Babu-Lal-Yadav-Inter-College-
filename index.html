@@ -1,0 +1,3754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babu Lal Yadav Inter College</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #ff6f00;
+            --accent: #00bcd4;
+            --light: #f8f9ff;
+            --dark: #0d0d2b;
+            --gradient1: linear-gradient(135deg, #1a237e, #283593, #3949ab);
+            --gradient2: linear-gradient(135deg, #ff6f00, #ff8f00, #ffa000);
+            --gradient3: linear-gradient(135deg, #00bcd4, #0097a7, #006064);
+            --shadow: 0 20px 60px rgba(26,35,126,0.15);
+            --shadow2: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #ffffff;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* ===== PRELOADER ===== */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .preloader-logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--gradient1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+            box-shadow: 0 0 40px rgba(26,35,126,0.6);
+        }
+
+        .preloader-logo i {
+            font-size: 45px;
+            color: white;
+        }
+
+        .preloader-text {
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            animation: fadeInOut 1.5s infinite;
+        }
+
+        .preloader-bar {
+            width: 200px;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 2px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .preloader-bar-fill {
+            height: 100%;
+            background: var(--gradient2);
+            border-radius: 2px;
+            animation: loading 2s ease-in-out forwards;
+        }
+
+        @keyframes loading {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(26,35,126,0.6); }
+            50% { transform: scale(1.05); box-shadow: 0 0 60px rgba(26,35,126,0.9); }
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            background: var(--dark);
+            color: #ccc;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-bar a {
+            color: #ccc;
+            text-decoration: none;
+            margin: 0 8px;
+            transition: color 0.3s;
+        }
+
+        .top-bar a:hover { color: var(--secondary); }
+
+        .top-bar .social-icons a {
+            width: 28px;
+            height: 28px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 3px;
+            transition: all 0.3s;
+        }
+
+        .top-bar .social-icons a:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(26,35,126,0.3);
+        }
+
+        .logo-icon i {
+            font-size: 28px;
+            color: white;
+        }
+
+        .logo-text h1 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: var(--secondary);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 14px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            border-radius: 2px;
+            transition: width 0.3s;
+        }
+
+        .nav-links li a:hover::after { width: 60%; }
+        .nav-links li a:hover { color: var(--primary); background: var(--light); }
+
+        .nav-btn {
+            background: var(--gradient1);
+            color: white !important;
+            border-radius: 25px !important;
+            padding: 10px 22px !important;
+            box-shadow: 0 4px 15px rgba(26,35,126,0.3);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(26,35,126,0.4) !important;
+            background: var(--gradient2) !important;
+            color: white !important;
+        }
+
+        .nav-btn::after { display: none !important; }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            background: var(--gradient1);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,111,0,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0,188,212,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 60% 80%, rgba(57,73,171,0.3) 0%, transparent 50%);
+        }
+
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: float-particle linear infinite;
+        }
+
+        @keyframes float-particle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 5;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            padding: 100px 0;
+        }
+
+        .hero-text {
+            color: white;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 25px;
+            animation: slideInLeft 0.8s ease forwards;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #4caf50;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero-text h1 {
+            font-size: 52px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+            animation: slideInLeft 0.8s ease 0.2s both;
+        }
+
+        .hero-text h1 span {
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .hero-text p {
+            font-size: 17px;
+            line-height: 1.8;
+            opacity: 0.85;
+            margin-bottom: 35px;
+            animation: slideInLeft 0.8s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            animation: slideInLeft 0.8s ease 0.6s both;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 6px 25px rgba(255,111,0,0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255,111,0,0.5);
+            background: #e65100;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            border: 2px solid rgba(255,255,255,0.5);
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 50px;
+            animation: slideInLeft 0.8s ease 0.8s both;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat h3 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .hero-stat p {
+            font-size: 12px;
+            opacity: 0.7;
+            margin: 0;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: slideInRight 0.8s ease 0.3s both;
+        }
+
+        .hero-card-main {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .school-emblem {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 25px;
+            background: var(--gradient2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 50px rgba(255,111,0,0.4);
+            animation: spin-slow 20s linear infinite;
+        }
+
+        .school-emblem i {
+            font-size: 65px;
+            color: white;
+        }
+
+        .hero-card-main h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-card-main p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        .hero-floating-cards {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .float-card {
+            position: absolute;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            padding: 12px 18px;
+            color: white;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: floatUpDown 3s ease-in-out infinite;
+        }
+
+        .float-card:nth-child(1) { top: 5%; right: -20px; animation-delay: 0s; }
+        .float-card:nth-child(2) { bottom: 15%; left: -30px; animation-delay: 1s; }
+        .float-card:nth-child(3) { top: 50%; right: -25px; animation-delay: 2s; }
+
+        .float-card i {
+            width: 35px;
+            height: 35px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        @keyframes floatUpDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes spin-slow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ===== SECTION STYLES ===== */
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: rgba(26,35,126,0.08);
+            color: var(--primary);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--dark);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 span { color: var(--primary); }
+        
+        .section-header p {
+            color: #666;
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .divider {
+            width: 70px;
+            height: 4px;
+            background: var(--gradient2);
+            border-radius: 2px;
+            margin: 15px auto;
+        }
+
+        /* ===== NOTICE MARQUEE ===== */
+        .notice-bar {
+            background: var(--gradient2);
+            padding: 12px 0;
+            overflow: hidden;
+        }
+
+        .notice-inner {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .notice-label {
+            background: var(--dark);
+            color: var(--secondary);
+            padding: 5px 20px;
+            font-weight: 700;
+            font-size: 13px;
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+
+        .marquee-wrapper {
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .marquee-content {
+            display: flex;
+            animation: marquee 30s linear infinite;
+            white-space: nowrap;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .marquee-content span {
+            margin: 0 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .marquee-content span i { color: white; }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-section {
+            background: var(--light);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+        }
+
+        .about-img-main {
+            width: 100%;
+            height: 450px;
+            background: var(--gradient1);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-img-main::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 70%, rgba(255,111,0,0.3), transparent 60%);
+        }
+
+        .about-img-main i {
+            font-size: 120px;
+            color: rgba(255,255,255,0.15);
+            position: absolute;
+            right: -20px;
+            bottom: -10px;
+        }
+
+        .about-img-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+            padding: 40px;
+        }
+
+        .about-img-content .big-year {
+            font-size: 90px;
+            font-weight: 900;
+            opacity: 0.2;
+            line-height: 1;
+        }
+
+        .about-img-content h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .about-img-content p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: 30px;
+            left: -30px;
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .about-badge h4 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .about-badge p {
+            font-size: 12px;
+            color: #666;
+            margin: 0;
+        }
+
+        .about-badge2 {
+            position: absolute;
+            top: 30px;
+            right: -30px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 16px;
+            padding: 15px 20px;
+            box-shadow: 0 15px 35px rgba(255,111,0,0.3);
+        }
+
+        .about-badge2 i {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .about-badge2 p {
+            font-size: 12px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .about-text h3 {
+            font-size: 16px;
+            color: var(--secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .about-text h2 {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--dark);
+            font-family: 'Playfair Display', serif;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .about-text h2 span { color: var(--primary); }
+
+        .about-text p {
+            color: #666;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .about-feature i {
+            width: 35px;
+            height: 35px;
+            background: rgba(26,35,126,0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .about-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gradient1);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(26,35,126,0.3);
+        }
+
+        .about-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(26,35,126,0.4);
+        }
+
+        /* ===== STATS COUNTER SECTION ===== */
+        .stats-section {
+            background: var(--gradient1);
+            padding: 70px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255,111,0,0.15), transparent 60%);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            position: relative;
+        }
+
+        .stat-card {
+            text-align: center;
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover { transform: translateY(-8px); }
+
+        .stat-card .icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255,111,0,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .stat-card .icon i {
+            font-size: 30px;
+            color: var(--secondary);
+        }
+
+        .stat-card h3 {
+            font-size: 48px;
+            font-weight: 900;
+            color: white;
+            line-height: 1;
+        }
+
+        .stat-card h3 span { color: var(--secondary); }
+
+        .stat-card p {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 8px;
+        }
+
+        /* ===== PROGRAMS SECTION ===== */
+        .programs-section {
+            background: white;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .program-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            position: relative;
+            group: true;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(26,35,126,0.15);
+        }
+
+        .program-card-header {
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-card:nth-child(1) .program-card-header { background: linear-gradient(135deg, #1a237e, #3949ab); }
+        .program-card:nth-child(2) .program-card-header { background: linear-gradient(135deg, #ff6f00, #ffa000); }
+        .program-card:nth-child(3) .program-card-header { background: linear-gradient(135deg, #00695c, #00897b); }
+        .program-card:nth-child(4) .program-card-header { background: linear-gradient(135deg, #4a148c, #6a1b9a); }
+        .program-card:nth-child(5) .program-card-header { background: linear-gradient(135deg, #b71c1c, #c62828); }
+        .program-card:nth-child(6) .program-card-header { background: linear-gradient(135deg, #01579b, #0277bd); }
+
+        .program-card-header::before {
+            content: '';
+            position: absolute;
+            right: -30px;
+            bottom: -30px;
+            width: 120px;
+            height: 120px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+
+        .program-card-header i {
+            font-size: 45px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .program-card-header h3 {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .program-card-header p {
+            color: rgba(255,255,255,0.8);
+            font-size: 13px;
+        }
+
+        .program-card-body {
+            padding: 25px 30px;
+            background: white;
+        }
+
+        .program-subjects {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .program-subjects li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+            font-size: 14px;
+            color: #555;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .program-subjects li:last-child { border: none; }
+
+        .program-subjects li i {
+            color: var(--primary);
+            font-size: 12px;
+        }
+
+        .program-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: gap 0.3s;
+        }
+
+        .program-link:hover { gap: 15px; color: var(--secondary); }
+
+        /* ===== FEATURES SECTION ===== */
+        .features-section {
+            background: var(--light);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient1);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .feature-card:hover::before { transform: scaleX(1); }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(26,35,126,0.12);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover .feature-icon { transform: scale(1.1) rotate(5deg); }
+
+        .feature-icon i { font-size: 35px; color: white; }
+
+        .fi-1 { background: linear-gradient(135deg, #1a237e, #3949ab); }
+        .fi-2 { background: linear-gradient(135deg, #ff6f00, #ffa000); }
+        .fi-3 { background: linear-gradient(135deg, #00695c, #00897b); }
+        .fi-4 { background: linear-gradient(135deg, #4a148c, #6a1b9a); }
+        .fi-5 { background: linear-gradient(135deg, #b71c1c, #c62828); }
+        .fi-6 { background: linear-gradient(135deg, #01579b, #0277bd); }
+        .fi-7 { background: linear-gradient(135deg, #004d40, #00695c); }
+        .fi-8 { background: linear-gradient(135deg, #e65100, #f57c00); }
+
+        .feature-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: #777;
+            line-height: 1.7;
+        }
+
+        /* ===== FACULTY SECTION ===== */
+        .faculty-section {
+            background: white;
+        }
+
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .faculty-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            text-align: center;
+        }
+
+        .faculty-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(26,35,126,0.15);
+        }
+
+        .faculty-img {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faculty-card:nth-child(1) .faculty-img { background: linear-gradient(135deg, #1a237e, #3949ab); }
+        .faculty-card:nth-child(2) .faculty-img { background: linear-gradient(135deg, #4a148c, #6a1b9a); }
+        .faculty-card:nth-child(3) .faculty-img { background: linear-gradient(135deg, #00695c, #00897b); }
+        .faculty-card:nth-child(4) .faculty-img { background: linear-gradient(135deg, #b71c1c, #c62828); }
+
+        .faculty-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            margin: 30px auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid rgba(255,255,255,0.3);
+        }
+
+        .faculty-avatar i {
+            font-size: 45px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .faculty-info {
+            padding: 20px;
+            background: white;
+        }
+
+        .faculty-info h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .faculty-info .role {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .faculty-info p {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 15px;
+        }
+
+        .faculty-social {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .faculty-social a {
+            width: 32px;
+            height: 32px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .faculty-social a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ===== GALLERY SECTION ===== */
+        .gallery-section {
+            background: var(--light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 200px);
+            gap: 15px;
+        }
+
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-item:nth-child(4) { grid-column: span 2; }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover .gallery-img { transform: scale(1.05); }
+
+        .gallery-item:nth-child(1) .gallery-img { background: linear-gradient(135deg, #1a237e, #283593); }
+        .gallery-item:nth-child(2) .gallery-img { background: linear-gradient(135deg, #ff6f00, #ffa000); }
+        .gallery-item:nth-child(3) .gallery-img { background: linear-gradient(135deg, #00695c, #26a69a); }
+        .gallery-item:nth-child(4) .gallery-img { background: linear-gradient(135deg, #4a148c, #7b1fa2); }
+        .gallery-item:nth-child(5) .gallery-img { background: linear-gradient(135deg, #b71c1c, #e53935); }
+        .gallery-item:nth-child(6) .gallery-img { background: linear-gradient(135deg, #01579b, #1976d2); }
+
+        .gallery-img i {
+            font-size: 50px;
+            color: rgba(255,255,255,0.25);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(26,35,126,0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            color: white;
+        }
+
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        .gallery-overlay i { font-size: 30px; margin-bottom: 10px; }
+        .gallery-overlay p { font-size: 14px; font-weight: 600; }
+
+        /* ===== TESTIMONIALS SECTION ===== */
+        .testimonials-section {
+            background: var(--gradient1);
+            padding: 90px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 70% 30%, rgba(0,188,212,0.15), transparent 60%);
+        }
+
+        .testimonials-section .section-header h2,
+        .testimonials-section .section-header p { color: white; }
+        .testimonials-section .section-tag { background: rgba(255,255,255,0.15); color: white; }
+
+        .testimonials-slider {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-track {
+            display: flex;
+            gap: 25px;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial-card {
+            min-width: calc(33.333% - 17px);
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 35px;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+        }
+
+        .testimonial-quote {
+            font-size: 50px;
+            color: var(--secondary);
+            line-height: 1;
+            margin-bottom: 15px;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-text {
+            font-size: 14px;
+            line-height: 1.8;
+            opacity: 0.9;
+            margin-bottom: 25px;
+        }
+
+        .testimonial-stars {
+            color: #ffd700;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .testimonial-author-info h4 {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .testimonial-author-info p {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .slider-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .slider-btn:hover {
+            background: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        /* ===== EVENTS SECTION ===== */
+        .events-section {
+            background: white;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .event-card {
+            display: flex;
+            gap: 20px;
+            padding: 25px;
+            border-radius: 16px;
+            background: var(--light);
+            border: 1px solid #e8ecff;
+            transition: all 0.3s;
+        }
+
+        .event-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(26,35,126,0.1);
+            transform: translateY(-3px);
+        }
+
+        .event-date {
+            flex-shrink: 0;
+            width: 70px;
+            text-align: center;
+            background: var(--gradient1);
+            color: white;
+            border-radius: 12px;
+            padding: 12px 5px;
+        }
+
+        .event-date .day {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .event-date .month {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .event-info h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .event-info p {
+            font-size: 13px;
+            color: #777;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .event-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 12px;
+            color: var(--primary);
+        }
+
+        .event-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ===== NOTICE BOARD ===== */
+        .notice-board {
+            background: var(--light);
+        }
+
+        .notice-board-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .notice-list {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .notice-list h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notice-list h3 i {
+            color: var(--primary);
+        }
+
+        .notice-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .notice-item:last-child { border: none; }
+
+        .notice-item:hover { padding-left: 5px; }
+
+        .notice-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .notice-icon.blue { background: rgba(26,35,126,0.1); color: var(--primary); }
+        .notice-icon.orange { background: rgba(255,111,0,0.1); color: var(--secondary); }
+        .notice-icon.green { background: rgba(0,105,92,0.1); color: #00695c; }
+
+        .notice-content h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .notice-content p {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .notice-badge {
+            background: var(--secondary);
+            color: white;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        /* ===== ADMISSION SECTION ===== */
+        .admission-section {
+            background: var(--gradient1);
+            padding: 90px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .admission-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 80% 50%, rgba(255,111,0,0.2), transparent 60%);
+        }
+
+        .admission-content {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .admission-text { color: white; }
+
+        .admission-text h2 {
+            font-size: 42px;
+            font-weight: 800;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .admission-text p {
+            opacity: 0.85;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .admission-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .admission-step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .step-num {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+            color: white;
+        }
+
+        .admission-step p {
+            margin: 0;
+            opacity: 0.85;
+            font-size: 14px;
+        }
+
+        .admission-form {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+
+        .admission-form h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e8ecff;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #333;
+            transition: border-color 0.3s;
+            background: var(--light);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient1);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 5px;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(26,35,126,0.4);
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--dark);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .contact-items {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .contact-item-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-item-icon i {
+            color: white;
+            font-size: 20px;
+        }
+
+        .contact-item-text h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .contact-item-text p {
+            font-size: 13px;
+            color: #777;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .contact-form-wrapper {
+            background: var(--light);
+            border-radius: 24px;
+            padding: 40px;
+        }
+
+        .contact-form-wrapper h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 25px;
+        }
+
+        /* ===== MAP SECTION ===== */
+        .map-section {
+            background: var(--light);
+            padding: 80px 0;
+        }
+
+        .map-wrapper {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            height: 400px;
+            background: var(--gradient1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .map-placeholder {
+            text-align: center;
+            color: white;
+        }
+
+        .map-placeholder i {
+            font-size: 60px;
+            margin-bottom: 15px;
+            display: block;
+            animation: bouncePin 2s ease-in-out infinite;
+        }
+
+        .map-placeholder h3 { font-size: 22px; margin-bottom: 8px; }
+        .map-placeholder p { opacity: 0.8; font-size: 14px; }
+
+        @keyframes bouncePin {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            color: #ccc;
+        }
+
+        .footer-main {
+            padding: 70px 0 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 20px;
+            display: inline-flex;
+        }
+
+        .footer-brand .logo .logo-text h1 { color: white; }
+
+        .footer-brand p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links li a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links li a:hover {
+            color: var(--secondary);
+            padding-left: 8px;
+        }
+
+        .footer-links li a i { font-size: 11px; color: var(--secondary); }
+
+        .footer-contact-info {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-contact-info li {
+            display: flex;
+            gap: 10px;
+            font-size: 13px;
+            color: #aaa;
+            align-items: flex-start;
+        }
+
+        .footer-contact-info li i {
+            color: var(--secondary);
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding: 20px 0;
+        }
+
+        .footer-bottom-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .footer-bottom p span { color: var(--secondary); }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-bottom-links a {
+            color: #777;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s;
+        }
+
+        .footer-bottom-links a:hover { color: var(--secondary); }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            box-shadow: 0 8px 25px rgba(26,35,126,0.4);
+            z-index: 999;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover { transform: translateY(-5px); }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.7s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.7s ease;
+        }
+
+        .fade-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 0.7s ease;
+        }
+
+        .fade-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ===== MOBILE NAV ===== */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 9000;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .mobile-nav.open { display: flex; }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .mobile-nav-close {
+            width: 40px;
+            height: 40px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--dark);
+            font-size: 18px;
+            border: none;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            padding: 20px;
+        }
+
+        .mobile-nav-links li a {
+            display: block;
+            padding: 14px 0;
+            color: var(--dark);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            border-bottom: 1px solid #f0f0f0;
+            transition: color 0.3s;
+        }
+
+        .mobile-nav-links li a:hover { color: var(--primary); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-text h1 { font-size: 40px; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .faculty-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+
+            .hero-content { 
+                grid-template-columns: 1fr; 
+                text-align: center;
+                padding: 80px 0 60px;
+            }
+            .hero-image { display: none; }
+            .hero-text h1 { font-size: 34px; }
+            .hero-stats { justify-content: center; }
+            .hero-buttons { justify-content: center; }
+            .hero-badge { margin: 0 auto 25px; }
+
+            .about-grid { grid-template-columns: 1fr; }
+            .about-image-wrapper { display: none; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .programs-grid { grid-template-columns: 1fr; }
+            .events-grid { grid-template-columns: 1fr; }
+            .notice-board-grid { grid-template-columns: 1fr; }
+            .admission-content { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto;
+            }
+            .gallery-item:nth-child(1) { grid-column: span 2; grid-row: auto; }
+            .gallery-item:nth-child(4) { grid-column: span 2; }
+            .testimonial-card { min-width: 100%; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .section-header h2 { font-size: 30px; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .hero-text h1 { font-size: 28px; }
+            .features-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ===== ACHIEVEMENTS SECTION ===== */
+        .achievements-section {
+            background: white;
+            overflow: hidden;
+        }
+
+        .achievements-track {
+            display: flex;
+            gap: 25px;
+            animation: scrollAchievements 20s linear infinite;
+            width: max-content;
+        }
+
+        .achievements-track:hover { animation-play-state: paused; }
+
+        .achievement-card {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            min-width: 200px;
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .achievement-card:hover { border-color: var(--primary); }
+
+        .achievement-card i {
+            font-size: 35px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .achievement-card h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .achievement-card p {
+            font-size: 12px;
+            color: #888;
+        }
+
+        @keyframes scrollAchievements {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Word rotator in hero */
+        .rotating-words {
+            display: inline-block;
+            color: var(--secondary);
+            position: relative;
+            height: 1.1em;
+            overflow: hidden;
+            vertical-align: bottom;
+        }
+
+        .rotating-words span {
+            display: block;
+            animation: rotateWords 8s infinite;
+        }
+
+        @keyframes rotateWords {
+            0%, 20% { transform: translateY(0%); }
+            25%, 45% { transform: translateY(-100%); }
+            50%, 70% { transform: translateY(-200%); }
+            75%, 95% { transform: translateY(-300%); }
+            100% { transform: translateY(-400%); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+    <div class="preloader-logo">
+        <i class="fas fa-graduation-cap"></i>
+    </div>
+    <div class="preloader-text">BLYIC</div>
+    <div class="preloader-bar">
+        <div class="preloader-bar-fill"></div>
+    </div>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-header">
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="logo-text">
+                <h1>BLYIC</h1>
+                <p>Est. 1985</p>
+            </div>
+        </a>
+        <button class="mobile-nav-close" id="closeNav"><i class="fas fa-times"></i></button>
+    </div>
+    <ul class="mobile-nav-links">
+        <li><a href="#home" onclick="closeMobileNav()">Home</a></li>
+        <li><a href="#about" onclick="closeMobileNav()">About Us</a></li>
+        <li><a href="#programs" onclick="closeMobileNav()">Programs</a></li>
+        <li><a href="#faculty" onclick="closeMobileNav()">Faculty</a></li>
+        <li><a href="#gallery" onclick="closeMobileNav()">Gallery</a></li>
+        <li><a href="#events" onclick="closeMobileNav()">Events</a></li>
+        <li><a href="#contact" onclick="closeMobileNav()">Contact</a></li>
+        <li><a href="#admission" onclick="closeMobileNav()" style="color:var(--primary);font-weight:700;">Apply Now</a></li>
+    </ul>
+</div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div class="container">
+        <div>
+            <a href="tel:+911234567890"><i class="fas fa-phone"></i> +91 123 456 7890</a>
+            <a href="mailto:info@blyic.edu.in"><i class="fas fa-envelope"></i> info@blyic.edu.in</a>
+        </div>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+    <div class="container">
+        <div class="navbar">
+            <a href="#home" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Babu Lal Yadav Inter College</h1>
+                    <p>Excellence in Education Since 1985</p>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#faculty">Faculty</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#admission" class="nav-btn">Apply Now</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="openMobileNav()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    Admissions Open 2024-25
+                </div>
+                <h1>
+                    Shaping<br>
+                    <div class="rotating-words">
+                        <span>Leaders</span>
+                        <span>Scholars</span>
+                        <span>Innovators</span>
+                        <span>Champions</span>
+                        <span>Leaders</span>
+                    </div><br>
+                    of Tomorrow
+                </h1>
+                <p>Welcome to Babu Lal Yadav Inter College — where academic excellence meets holistic development. We nurture bright minds with quality education, modern facilities, and dedicated faculty.</p>
+                <div class="hero-buttons">
+                    <a href="#admission" class="btn-primary">
+                        <i class="fas fa-user-plus"></i> Apply for Admission
+                    </a>
+                    <a href="#about" class="btn-outline">
+                        <i class="fas fa-play-circle"></i> Learn More
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <h3>38+</h3>
+                        <p>Years Experience</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3>5000+</h3>
+                        <p>Graduates</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3>98%</h3>
+                        <p>Pass Rate</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-card-main">
+                    <div class="school-emblem">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h2>Babu Lal Yadav<br>Inter College</h2>
+                    <p>UP Board Affiliated | Estd. 1985</p>
+                    <div style="margin-top:20px;display:flex;gap:15px;justify-content:center">
+                        <div style="text-align:center;color:white;">
+                            <div style="font-size:22px;font-weight:800;color:var(--secondary)">A+</div>
+                            <div style="font-size:11px;opacity:0.7">Grade</div>
+                        </div>
+                        <div style="width:1px;background:rgba(255,255,255,0.2)"></div>
+                        <div style="text-align:center;color:white;">
+                            <div style="font-size:22px;font-weight:800;color:var(--secondary)">100+</div>
+                            <div style="font-size:11px;opacity:0.7">Faculty</div>
+                        </div>
+                        <div style="width:1px;background:rgba(255,255,255,0.2)"></div>
+                        <div style="text-align:center;color:white;">
+                            <div style="font-size:22px;font-weight:800;color:var(--secondary)">3000+</div>
+                            <div style="font-size:11px;opacity:0.7">Students</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-floating-cards">
+                    <div class="float-card">
+                        <i class="fas fa-trophy"></i>
+                        <div>
+                            <div style="font-weight:700;font-size:13px">Best School 2023</div>
+                            <div style="font-size:11px;opacity:0.7">District Award</div>
+                        </div>
+                    </div>
+                    <div class="float-card">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <div style="font-weight:700;font-size:13px">98% Results</div>
+                            <div style="font-size:11px;opacity:0.7">Board Exams 2023</div>
+                        </div>
+                    </div>
+                    <div class="float-card">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <div style="font-weight:700;font-size:13px">3000+ Students</div>
+                            <div style="font-size:11px;opacity:0.7">Currently Enrolled</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NOTICE MARQUEE -->
+<div class="notice-bar">
+    <div class="container">
+        <div class="notice-inner">
+            <div class="notice-label"><i class="fas fa-bell"></i> &nbsp;NOTICE</div>
+            <div class="marquee-wrapper">
+                <div class="marquee-content">
+                    <span><i class="fas fa-circle-dot"></i> Admissions Open for Class 9th, 10th, 11th & 12th for Session 2024-25</span>
+                    <span><i class="fas fa-circle-dot"></i> Annual Sports Day – December 20, 2024</span>
+                    <span><i class="fas fa-circle-dot"></i> UP Board Practical Exams from January 10, 2025</span>
+                    <span><i class="fas fa-circle-dot"></i> Scholarship Forms Available at the College Office</span>
+                    <span><i class="fas fa-circle-dot"></i> Parent-Teacher Meeting on December 28, 2024</span>
+                    <span><i class="fas fa-circle-dot"></i> Science Exhibition – January 5, 2025</span>
+                    <span><i class="fas fa-circle-dot"></i> Admissions Open for Class 9th, 10th, 11th & 12th for Session 2024-25</span>
+                    <span><i class="fas fa-circle-dot"></i> Annual Sports Day – December 20, 2024</span>
+                    <span><i class="fas fa-circle-dot"></i> UP Board Practical Exams from January 10, 2025</span>
+                    <span><i class="fas fa-circle-dot"></i> Scholarship Forms Available at the College Office</span>
+                    <span><i class="fas fa-circle-dot"></i> Parent-Teacher Meeting on December 28, 2024</span>
+                    <span><i class="fas fa-circle-dot"></i> Science Exhibition – January 5, 2025</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ABOUT SECTION -->
+<section class="section about-section" id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-image-wrapper fade-left">
+                <div class="about-img-main">
+                    <div class="about-img-content">
+                        <div class="big-year">1985</div>
+                        <h3>38+ Years of Excellence</h3>
+                        <p>Empowering minds, building futures</p>
+                    </div>
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="about-badge">
+                    <h4>5000+</h4>
+                    <p>Successful<br>Alumni</p>
+                </div>
+                <div class="about-badge2">
+                    <i class="fas fa-trophy"></i>
+                    <p>Award<br>Winning</p>
+                </div>
+            </div>
+            <div class="about-text fade-right">
+                <h3>About Our College</h3>
+                <h2>Building <span>Bright Futures</span><br>Since 1985</h2>
+                <p>Babu Lal Yadav Inter College, established in 1985, has been a cornerstone of quality education in the region. Affiliated with the Uttar Pradesh Madhyamik Shiksha Parishad (UP Board), we are committed to providing comprehensive education that prepares students for a rapidly changing world.</p>
+                <p>Our institution combines traditional values with modern teaching methodologies to create an environment where every student can thrive academically, socially, and morally.</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <i class="fas fa-check-circle"></i> UP Board Affiliated
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-check-circle"></i> Experienced Faculty
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-check-circle"></i> Modern Labs
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-check-circle"></i> Digital Classrooms
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-check-circle"></i> Huge Library
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-check-circle"></i> Sports Facilities
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-check-circle"></i> Safe Campus
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-check-circle"></i> Scholarship Program
+                    </div>
+                </div>
+                <a href="#admission" class="about-btn">
+                    <i class="fas fa-arrow-right"></i> Explore & Enroll
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS SECTION -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card fade-up">
+                <div class="icon"><i class="fas fa-users"></i></div>
+                <h3><span class="counter" data-target="3200">0</span>+</h3>
+                <p>Current Students</p>
+            </div>
+            <div class="stat-card fade-up" style="transition-delay:0.1s">
+                <div class="icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                <h3><span class="counter" data-target="120">0</span>+</h3>
+                <p>Expert Faculty Members</p>
+            </div>
+            <div class="stat-card fade-up" style="transition-delay:0.2s">
+                <div class="icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3><span class="counter" data-target="5000">0</span>+</h3>
+                <p>Successful Graduates</p>
+            </div>
+            <div class="stat-card fade-up" style="transition-delay:0.3s">
+                <div class="icon"><i class="fas fa-trophy"></i></div>
+                <h3><span class="counter" data-target="98">0</span>%</h3>
+                <p>Board Exam Pass Rate</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROGRAMS SECTION -->
+<section class="section programs-section" id="programs">
+    <div class="container">
+        <div class="section-header fade-up">
+            <div class="section-tag">Our Programs</div>
+            <h2>Academic <span>Programs</span></h2>
+            <div class="divider"></div>
+            <p>We offer diverse academic streams catering to every student's interest and career aspirations, with UP Board affiliation and excellence in education.</p>
+        </div>
+        <div class="programs-grid">
+            <div class="program-card fade-up">
+                <div class="program-card-header">
+                    <i class="fas fa-atom"></i>
+                    <h3>Science Stream (PCM)</h3>
+                    <p>Physics, Chemistry & Mathematics</p>
+                </div>
+                <div class="program-card-body">
+                    <ul class="program-subjects">
+                        <li><i class="fas fa-angle-right"></i> Physics</li>
+                        <li><i class="fas fa-angle-right"></i> Chemistry</li>
+                        <li><i class="fas fa-angle-right"></i> Mathematics</li>
+                        <li><i class="fas fa-angle-right"></i> English / Hindi</li>
+                        <li><i class="fas fa-angle-right"></i> Computer Science</li>
+                    </ul>
+                    <a href="#admission" class="program-link">
+                        Enroll Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="program-card fade-up" style="transition-delay:0.1s">
+                <div class="program-card-header">
+                    <i class="fas fa-microscope"></i>
+                    <h3>Science Stream (PCB)</h3>
+                    <p>Physics, Chemistry & Biology</p>
+                </div>
+                <div class="program-card-body">
+                    <ul class="program-subjects">
+                        <li><i class="fas fa-angle-right"></i> Physics</li>
+                        <li><i class="fas fa-angle-right"></i> Chemistry</li>
+                        <li><i class="fas fa-angle-right"></i> Biology</li>
+                        <li><i class="fas fa-angle-right"></i> English / Hindi</li>
+                        <li><i class="fas fa-angle-right"></i> Home Science</li>
+                    </ul>
+                    <a href="#admission" class="program-link">
+                        Enroll Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="program-card fade-up" style="transition-delay:0.2s">
+                <div class="program-card-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Commerce Stream</h3>
+                    <p>Business, Accounts & Economics</p>
+                </div>
+                <div class="program-card-body">
+                    <ul class="program-subjects">
+                        <li><i class="fas fa-angle-right"></i> Accountancy</li>
+                        <li><i class="fas fa-angle-right"></i> Business Studies</li>
+                        <li><i class="fas fa-angle-right"></i> Economics</li>
+                        <li><i class="fas fa-angle-right"></i> English / Hindi</li>
+                        <li><i class="fas fa-angle-right"></i> Computer Science</li>
+                    </ul>
+                    <a href="#admission" class="program-link">
+                        Enroll Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="program-card fade-up" style="transition-delay:0.3s">
+                <div class="program-card-header">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Arts Stream</h3>
+                    <p>Humanities & Social Sciences</p>
+                </div>
+                <div class="program-card-body">
+                    <ul class="program-subjects">
+                        <li><i class="fas fa-angle-right"></i> History</li>
+                        <li><i class="fas fa-angle-right"></i> Geography</li>
+                        <li><i class="fas fa-angle-right"></i> Political Science</li>
+                        <li><i class="fas fa-angle-right"></i> Sociology / Psychology</li>
+                        <li><i class="fas fa-angle-right"></i> Hindi / Sanskrit</li>
+                    </ul>
+                    <a href="#admission" class="program-link">
+                        Enroll Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="program-card fade-up" style="transition-delay:0.4s">
+                <div class="program-card-header">
+                    <i class="fas fa-school"></i>
+                    <h3>High School (9th-10th)</h3>
+                    <p>Secondary Education Foundation</p>
+                </div>
+                <div class="program-card-body">
+                    <ul class="program-subjects">
+                        <li><i class="fas fa-angle-right"></i> Science & Mathematics</li>
+                        <li><i class="fas fa-angle-right"></i> Social Science</li>
+                        <li><i class="fas fa-angle-right"></i> Hindi & English</li>
+                        <li><i class="fas fa-angle-right"></i> Sanskrit</li>
+                        <li><i class="fas fa-angle-right"></i> Home Science / Computers</li>
+                    </ul>
+                    <a href="#admission" class="program-link">
+                        Enroll Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="program-card fade-up" style="transition-delay:0.5s">
+                <div class="program-card-header">
+                    <i class="fas fa-palette"></i>
+                    <h3>Vocational Courses</h3>
+                    <p>Skill-Based Learning Programs</p>
+                </div>
+                <div class="program-card-body">
+                    <ul class="program-subjects">
+                        <li><i class="fas fa-angle-right"></i> Computer Applications</li>
+                        <li><i class="fas fa-angle-right"></i> Agriculture Science</li>
+                        <li><i class="fas fa-angle-right"></i> Drawing & Painting</li>
+                        <li><i class="fas fa-angle-right"></i> Music (Vocal/Instrumental)</li>
+                        <li><i class="fas fa-angle-right"></i> NCC / NSS</li>
+                    </ul>
+                    <a href="#admission" class="program-link">
+                        Enroll Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="section features-section">
+    <div class="container">
+        <div class="section-header fade-up">
+            <div class="section-tag">Why Choose Us</div>
+            <h2>World-Class <span>Facilities</span></h2>
+            <div class="divider"></div>
+            <p>We provide state-of-the-art infrastructure and a conducive learning environment for holistic student development.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card fade-up">
+                <div class="feature-icon fi-1">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <h3>Digital Classrooms</h3>
+                <p>Smart boards, projectors and digital learning tools for interactive and engaging education.</p>
+            </div>
+            <div class="feature-card fade-up" style="transition-delay:0.1s">
+                <div class="feature-icon fi-2">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <h3>Science Laboratories</h3>
+                <p>Fully equipped Physics, Chemistry and Biology labs with modern instruments and safety equipment.</p>
+            </div>
+            <div class="feature-card fade-up" style="transition-delay:0.2s">
+                <div class="feature-icon fi-3">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3>Central Library</h3>
+                <p>Over 25,000 books, journals, e-resources and a reading room with calm study environment.</p>
+            </div>
+            <div class="feature-card fade-up" style="transition-delay:0.3s">
+                <div class="feature-icon fi-4">
+                    <i class="fas fa-running"></i>
+                </div>
+                <h3>Sports Complex</h3>
+                <p>Indoor & outdoor sports facilities including cricket ground, basketball court, and athletics track.</p>
+            </div>
+            <div class="feature-card fade-up" style="transition-delay:0.4s">
+                <div class="feature-icon fi-5">
+                    <i class="fas fa-bus"></i>
+                </div>
+                <h3>Safe Transport</h3>
+                <p>GPS-enabled school buses with trained drivers covering major routes for student safety and convenience.</p>
+            </div>
+            <div class="feature-card fade-up" style="transition-delay:0.5s">
+                <div class="feature-icon fi-6">
+                    <i class="fas fa-wifi"></i>
+                </div>
+                <h3>Campus Wi-Fi</h3>
+                <p>High-speed internet connectivity throughout the campus for research and digital learning access.</p>
+            </div>
+            <div class="feature-card fade-up" style="transition-delay:0.6s">
+                <div class="feature-icon fi-7">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h3>Hygienic Canteen</h3>
+                <p>Clean and hygienic cafeteria serving nutritious meals and snacks at subsidized rates for students.</p>
+            </div>
+            <div class="feature-card fade-up" style="transition-delay:0.7s">
+                <div class="feature-icon fi-8">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>24/7 Security</h3>
+                <p>CCTV surveillance, security guards, and biometric attendance for a completely safe campus environment.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FACULTY SECTION -->
+<section class="section faculty-section" id="faculty">
+    <div class="container">
+        <div class="section-header fade-up">
+            <div class="section-tag">Our Team</div>
+            <h2>Meet Our <span>Expert Faculty</span></h2>
+            <div class="divider"></div>
+            <p>Our dedicated and experienced educators are committed to nurturing every student's potential and academic growth.</p>
+        </div>
+        <div class="faculty-grid">
+            <div class="faculty-card fade-up">
+                <div class="faculty-img">
+                    <div class="faculty-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                </div>
+                <div class="faculty-info">
+                    <h3>Dr. Ramesh Kumar Sharma</h3>
+                    <div class="role">Principal</div>
+                    <p>M.A., Ph.D. | 30+ Years Experience</p>
+                    <div class="faculty-social">
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fas fa-phone"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="faculty-card fade-up" style="transition-delay:0.1s">
+                <div class="faculty-img">
+                    <div class="faculty-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                </div>
+                <div class="faculty-info">
+                    <h3>Prof. Sunita Verma</h3>
+                    <div class="role">HOD - Science Department</div>
+                    <p>M.Sc Physics, B.Ed | 20+ Years</p>
+                    <div class="faculty-social">
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fas fa-phone"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="faculty-card fade-up" style="transition-delay:0.2s">
+                <div class="faculty-img">
+                    <div class="faculty-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                </div>
+                <div class="faculty-info">
+                    <h3>Mr. Anil Kumar Pandey</h3>
+                    <div class="role">HOD - Commerce Dept.</div>
+                    <p>M.Com, B.Ed | 18+ Years</p>
+                    <div class="faculty-social">
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fas fa-phone"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="faculty-card fade-up" style="transition-delay:0.3s">
+                <div class="faculty-img">
+                    <div class="faculty-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                </div>
+                <div class="faculty-info">
+                    <h3>Mrs. Priya Yadav</h3>
+                    <div class="role">HOD - Arts & Humanities</div>
+                    <p>M.A. History, B.Ed | 15+ Years</p>
+                    <div class="faculty-social">
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fas fa-phone"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS SECTION -->
+<section class="section achievements-section">
+    <div class="container">
+        <div class="section-header fade-up">
+            <div class="section-tag">Our Pride</div>
+            <h2>Awards & <span>Achievements</span></h2>
+            <div class="divider"></div>
+        </div>
+    </div>
+    <div style="overflow:hidden;padding:10px 0">
+        <div class="achievements-track">
+            <div class="achievement-card">
+                <i class="fas fa-trophy"></i>
+                <h4>Best School 2023</h4>
+                <p>District Education Award</p>
+            </div>
+            <div class="achievement-card">
+                <i class="fas fa-medal"></i>
+                <h4>Excellence in Sports</h4>
+                <p>State Level Competition</p>
+            </div>
+            <div class="achievement-card">
+                <i class="fas fa-star"></i>
+                <h4>Topper School</h4>
+                <p>UP Board 2022-23</p>
+            </div>
+            <div class="achievement-card">
+                <i class="fas fa-award"></i>
+                <h4>Green Campus</h4>
+                <p>Eco-Friendly Institution</p>
+            </div>
+            <div class="achievement-card">
+                <i class="fas fa-certificate"></i>
+                <h4>ISO Certified</h4>
+                <p>Quality Education</p>
+            </div>
+            <div class="achievement-card">
+                <i class="fas fa-crown"></i>
+                <h4>Top NCC Unit</h4>
+                <p>Regional Level 2023</p>
+            </div>
+            <div class="achievement-card">
+                <i class="fas fa-flag"></i>
+                <h4>Cultural Champions</h4>
+                <p>State Fest Winner 2023</p>
+            </div>
+            <div class="achievement-card">
+                <i class="fas fa-leaf"></i>
+                <h4>Best Infrastructure</h4>
+                <p>Divisional Award 2023</p>
+            </div>
+            <!-- Duplicate for seamless loop -->
+            <div class="achievement-card">
+                <i class="fas fa-trophy"></i>
+                <h4>Best School 2023</h4>
+                <p>District Education Award</p>
+            </div>
+            <div class="achievement-card">
+                <i class="fas fa-medal"></i>
+                <h4>Excellence in Sports</h4>
+                <p>State Level Competition</p>
+            </div>
+            <div class="achievement-card">
+                <i class="fas fa-star"></i>
+                <h4>Topper School</h4>
+                <p>UP Board 2022-23</p>
+            </div>
+            <div class="achievement-card">
+                <i class="fas fa-award"></i>
+                <h4>Green Campus</h4>
+                <p>Eco-Friendly Institution</p>
+            </div>
+            <div class="achievement-card">
+                <i class="fas fa-certificate"></i>
+                <h4>ISO Certified</h4>
+                <p>Quality Education</p>
+            </div>
+            <div class="achievement-card">
+                <i class="fas fa-crown"></i>
+                <h4>Top NCC Unit</h4>
+                <p>Regional Level 2023</p>
+            </div>
+            <div class="achievement-card">
+                <i class="fas fa-flag"></i>
+                <h4>Cultural Champions</h4>
+                <p>State Fest Winner 2023</p>
+            </div>
+            <div class="achievement-card">
+                <i class="fas fa-leaf"></i>
+                <h4>Best Infrastructure</h4>
+                <p>Divisional Award 2023</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY SECTION -->
+<section class="section gallery-section" id="gallery">
+    <div class="container">
+        <div class="section-header fade-up">
+            <div class="section-tag">Photo Gallery</div>
+            <h2>Campus <span>Life & Memories</span></h2>
+            <div class="divider"></div>
+            <p>A glimpse into the vibrant campus life, events, activities and facilities at Babu Lal Yadav Inter College.</p>
+        </div>
+        <div class="gallery-grid fade-up">
+            <div class="gallery-item">
+                <div class="gallery-img">
+                    <i class="fas fa-school"></i>
+                </div>
+                <div class="gallery-overlay">
+                    <i class="fas fa-expand"></i>
+                    <p>College Main Building</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <div class="gallery-overlay">
+                    <i class="fas fa-expand"></i>
+                    <p>Science Laboratory</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="gallery-overlay">
+                    <i class="fas fa-expand"></i>
+                    <p>Central Library</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img">
+                    <i class="fas fa-running"></i>
+                </div>
+                <div class="gallery-overlay">
+                    <i class="fas fa-expand"></i>
+                    <p>Sports Ground</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img">
+                    <i class="fas fa-music"></i>
+                </div>
+                <div class="gallery-overlay">
+                    <i class="fas fa-expand"></i>
+                    <p>Annual Cultural Fest</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <div class="gallery-overlay">
+                    <i class="fas fa-expand"></i>
+                    <p>Computer Lab</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS SECTION -->
+<section class="testimonials-section">
+    <div class="container">
+        <div class="section-header fade-up">
+            <div class="section-tag">Testimonials</div>
+            <h2>What Our <span style="color:var(--secondary)">Students Say</span></h2>
+            <div class="divider"></div>
+            <p>Hear from our students, alumni, and parents about their experience at Babu Lal Yadav Inter College.</p>
+        </div>
+        <div class="testimonials-slider">
+            <div class="testimonials-track" id="testimonialTrack">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Studying at BLYIC has been a transformative experience. The dedicated teachers and excellent facilities helped me score 95% in board exams and secure admission in IIT. I'm forever grateful!</p>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AK</div>
+                        <div class="testimonial-author-info">
+                            <h4>Arjun Kumar</h4>
+                            <p>Alumni 2023 | IIT Delhi</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">The best decision for my daughter's education. The teachers here are so supportive and the environment is absolutely wonderful. She has grown academically and as a person.</p>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">RD</div>
+                        <div class="testimonial-author-info">
+                            <h4>Rajesh Dubey</h4>
+                            <p>Parent | Class 12th Student</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">The sports facilities and extracurricular activities here are amazing. I represented the school at the state level athletics competition. The coaching and support was outstanding!</p>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">PY</div>
+                        <div class="testimonial-author-info">
+                            <h4>Priya Yadav</h4>
+                            <p>Current Student | Class 11th</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">The Commerce faculty here is exceptional. Thanks to their guidance, I cleared CA Foundation in my first attempt. The study environment and resources are top-notch.</p>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SK</div>
+                        <div class="testimonial-author-info">
+                            <h4>Sneha Kesarwani</h4>
+                            <p>Alumni 2022 | CA Student</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">BLYIC gave my son the confidence and knowledge base needed for competitive exams. The scholarship program helped us financially. Truly a great institution!</p>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MS</div>
+                        <div class="testimonial-author-info">
+                            <h4>Mahesh Singh</h4>
+                            <p>Parent | Class 10th Student</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slider-controls">
+            <button class="slider-btn" onclick="slideTestimonials(-1)"><i class="fas fa-chevron-left"></i></button>
+            <button class="slider-btn" onclick="slideTestimonials(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+</section>
+
+<!-- EVENTS SECTION -->
+<section class="section events-section" id="events">
+    <div class="container">
+        <div class="section-header fade-up">
+            <div class="section-tag">Upcoming Events</div>
+            <h2>Events & <span>Activities</span></h2>
+            <div class="divider"></div>
+            <p>Stay updated with the latest events, activities, and important dates at our college.</p>
+        </div>
+        <div class="events-grid">
+            <div class="event-card fade-up">
+                <div class="event-date">
+                    <div class="day">20</div>
+                    <div class="month">Dec</div>
+                </div>
+                <div class="event-info">
+                    <h4>Annual Sports Day 2024</h4>
+                    <p>Grand Annual Sports Day with inter-house competitions in cricket, athletics, basketball, volleyball and more.</p>
+                    <div class="event-meta">
+                        <span><i class="fas fa-clock"></i> 9:00 AM</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Sports Ground</span>
+                    </div>
+                </div>
+            </div>
+            <div class="event-card fade-up" style="transition-delay:0.1s">
+                <div class="event-date">
+                    <div class="day">25</div>
+                    <div class="month">Dec</div>
+                </div>
+                <div class="event-info">
+                    <h4>Christmas Celebration</h4>
+                    <p>Cultural program featuring songs, dances, skits and celebration bringing festive cheer to the campus.</p>
+                    <div class="event-meta">
+                        <span><i class="fas fa-clock"></i> 11:00 AM</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Auditorium</span>
+                    </div>
+                </div>
+            </div>
+            <div class="event-card fade-up" style="transition-delay:0.2s">
+                <div class="event-date">
+                    <div class="day">28</div>
+                    <div class="month">Dec</div>
+                </div>
+                <div class="event-info">
+                    <h4>Parent-Teacher Meeting</h4>
+                    <p>Quarterly PTM where parents can meet teachers to discuss their ward's progress, behavior and performance.</p>
+                    <div class="event-meta">
+                        <span><i class="fas fa-clock"></i> 10:00 AM</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Classrooms</span>
+                    </div>
+                </div>
+            </div>
+            <div class="event-card fade-up" style="transition-delay:0.3s">
+                <div class="event-date">
+                    <div class="day">05</div>
+                    <div class="month">Jan</div>
+                </div>
+                <div class="event-info">
+                    <h4>Science Exhibition 2025</h4>
+                    <p>Annual Science Fair where students showcase innovative projects, models and experiments to judges and guests.</p>
+                    <div class="event-meta">
+                        <span><i class="fas fa-clock"></i> 10:00 AM</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Science Block</span>
+                    </div>
+                </div>
+            </div>
+            <div class="event-card fade-up" style="transition-delay:0.4s">
+                <div class="event-date">
+                    <div class="day">10</div>
+                    <div class="month">Jan</div>
+                </div>
+                <div class="event-info">
+                    <h4>UP Board Practical Exams</h4>
+                    <p>Practical examinations for Class 10th and 12th students as per UP Board schedule for all streams.</p>
+                    <div class="event-meta">
+                        <span><i class="fas fa-clock"></i> 8:00 AM</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Laboratories</span>
+                    </div>
+                </div>
+            </div>
+            <div class="event-card fade-up" style="transition-delay:0.5s">
+                <div class="event-date">
+                    <div class="day">26</div>
+                    <div class="month">Jan</div>
+                </div>
+                <div class="event-info">
+                    <h4>Republic Day Celebration</h4>
+                    <p>Grand Republic Day program with flag hoisting, cultural events, NCC parade and prize distribution ceremony.</p>
+                    <div class="event-meta">
+                        <span><i class="fas fa-clock"></i> 8:30 AM</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Main Ground</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NOTICE BOARD -->
+<section class="section notice-board">
+    <div class="container">
+        <div class="section-header fade-up">
+            <div class="section-tag">Important Updates</div>
+            <h2>Notice <span>Board</span></h2>
+            <div class="divider"></div>
+        </div>
+        <div class="notice-board-grid">
+            <div class="notice-list fade-left">
+                <h3><i class="fas fa-bullhorn"></i> Latest Notices</h3>
+                <div class="notice-item">
+                    <div class="notice-icon blue">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="notice-content">
+                        <h4>Admission Form 2024-25 Available <span class="notice-badge">NEW</span></h4>
+                        <p>Dec 10, 2024 | Collect from office or download online</p>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-icon orange">
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                    <div class="notice-content">
+                        <h4>Half-Yearly Exam Timetable Released</h4>
+                        <p>Dec 8, 2024 | Check the official schedule on notice board</p>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-icon green">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="notice-content">
+                        <h4>Scholarship Applications Open <span class="notice-badge">NEW</span></h4>
+                        <p>Dec 5, 2024 | Last date: December 25, 2024</p>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-icon blue">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <div class="notice-content">
+                        <h4>Computer Lab Timing Updated</h4>
+                        <p>Dec 1, 2024 | New timings from Monday, Dec 4</p>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-icon orange">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="notice-content">
+                        <h4>Sports Day Registration Open</h4>
+                        <p>Nov 28, 2024 | Register before December 15</p>
+                    </div>
+                </div>
+            </div>
+            <div class="notice-list fade-right">
+                <h3><i class="fas fa-download"></i> Downloads</h3>
+                <div class="notice-item">
+                    <div class="notice-icon blue">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="notice-content">
+                        <h4>Admission Form 2024-25</h4>
+                        <p>PDF Format | 250 KB</p>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-icon orange">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="notice-content">
+                        <h4>Exam Timetable Dec 2024</h4>
+                        <p>PDF Format | 180 KB</p>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-icon green">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="notice-content">
+                        <h4>Fee Structure 2024-25</h4>
+                        <p>PDF Format | 120 KB</p>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-icon blue">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="notice-content">
+                        <h4>Scholarship Application Form</h4>
+                        <p>PDF Format | 200 KB</p>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-icon orange">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="notice-content">
+                        <h4>Annual Academic Calendar</h4>
+                        <p>PDF Format | 350 KB</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ADMISSION SECTION -->
+<section class="admission-section" id="admission">
+    <div class="container">
+        <div class="admission-content">
+            <div class="admission-text fade-left">
+                <div class="section-tag" style="background:rgba(255,255,255,0.15);color:white;">Admissions 2024-25</div>
+                <h2>Start Your Journey<br>With Us Today!</h2>
+                <p>Join thousands of students who have chosen Babu Lal Yadav Inter College as the foundation of their bright future. Our admissions are open for Classes 9th to 12th.</p>
+                <div class="admission-steps">
+                    <div class="admission-step">
+                        <div class="step-num">1</div>
+                        <p><strong>Fill the Application Form</strong> — Online or visit the college office in person</p>
+                    </div>
+                    <div class="admission-step">
+                        <div class="step-num">2</div>
+                        <p><strong>Submit Documents</strong> — Marksheets, ID proof, and photographs</p>
+                    </div>
+                    <div class="admission-step">
+                        <div class="step-num">3</div>
+                        <p><strong>Entrance Test / Interview</strong> — For class 11th stream selection</p>
+                    </div>
+                    <div class="admission-step">
+                        <div class="step-num">4</div>
+                        <p><strong>Pay Fees & Confirm</strong> — Secure your seat and start learning!</p>
+                    </div>
+                </div>
+                <div style="display:flex;gap:20px;flex-wrap:wrap;">
+                    <div style="background:rgba(255,255,255,0.1);padding:15px 20px;border-radius:12px;color:white;text-align:center">
+                        <div style="font-size:22px;font-weight:800;color:var(--secondary)">Dec 31</div>
+                        <div style="font-size:12px;opacity:0.8">Last Date</div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.1);padding:15px 20px;border-radius:12px;color:white;text-align:center">
+                        <div style="font-size:22px;font-weight:800;color:var(--secondary)">₹500</div>
+                        <div style="font-size:12px;opacity:0.8">Form Fee</div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.1);padding:15px 20px;border-radius:12px;color:white;text-align:center">
+                        <div style="font-size:22px;font-weight:800;color:var(--secondary)">200+</div>
+                        <div style="font-size:12px;opacity:0.8">Seats Available</div>
+                    </div>
+                </div>
+            </div>
+            <div class="admission-form fade-right">
+                <h3><i class="fas fa-user-plus" style="color:var(--primary);margin-right:8px"></i> Admission Enquiry</h3>
+                <form onsubmit="submitForm(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Student's First Name</label>
+                            <input type="text" placeholder="First Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Student's Last Name</label>
+                            <input type="text" placeholder="Last Name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Father's Name</label>
+                        <input type="text" placeholder="Father's Full Name" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Mobile Number</label>
+                            <input type="tel" placeholder="+91 XXXXX XXXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Class Applying For</label>
+                            <select required>
+                                <option value="">Select Class</option>
+                                <option>Class 9th</option>
+                                <option>Class 10th</option>
+                                <option>Class 11th - Science (PCM)</option>
+                                <option>Class 11th - Science (PCB)</option>
+                                <option>Class 11th - Commerce</option>
+                                <option>Class 11th - Arts</option>
+                                <option>Class 12th - Science (PCM)</option>
+                                <option>Class 12th - Science (PCB)</option>
+                                <option>Class 12th - Commerce</option>
+                                <option>Class 12th - Arts</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address (Optional)</label>
+                        <input type="email" placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Message / Enquiry (Optional)</label>
+                        <textarea rows="3" placeholder="Any specific query or message..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">
+                        <i class="fas fa-paper-plane"></i> Submit Enquiry
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="section contact-section" id="contact">
+    <div class="container">
+        <div class="section-header fade-up">
+            <div class="section-tag">Get In Touch</div>
+            <h2>Contact <span>Us</span></h2>
+            <div class="divider"></div>
+            <p>Have questions? We're here to help. Reach out to us through any of the following channels.</p>
+        </div>
+        <div class="contact-grid">
+            <div class="fade-left">
+                <div class="contact-info">
+                    <h3>We'd Love to Hear From You</h3>
+                    <p>Visit us at our campus or reach out through phone, email or the contact form. Our team is available Monday to Saturday.</p>
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-item-text">
+                                <h4>College Address</h4>
+                                <p>Babu Lal Yadav Inter College<br>Gram Panchayat Road, Near Tehsil<br>Uttar Pradesh - 226001</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-item-text">
+                                <h4>Phone Numbers</h4>
+                                <p>+91 123 456 7890 (Office)<br>+91 987 654 3210 (Principal)</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-item-text">
+                                <h4>Email Addresses</h4>
+                                <p>info@blyic.edu.in<br>principal@blyic.edu.in</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-item-text">
+                                <h4>Office Hours</h4>
+                                <p>Monday - Saturday: 8:00 AM - 4:00 PM<br>Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="fade-right">
+                <div class="contact-form-wrapper">
+                    <h3><i class="fas fa-envelope" style="color:var(--primary);margin-right:8px"></i> Send Us a Message</h3>
+                    <form onsubmit="submitContact(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Your Name</label>
+                                <input type="text" placeholder="Full Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" placeholder="+91 XXXXX XXXXX">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <select>
+                                <option>Admission Enquiry</option>
+                                <option>Fee Structure</option>
+                                <option>Faculty Information</option>
+                                <option>Facilities</option>
+                                <option>Events & Activities</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Message</label>
+                            <textarea rows="5" placeholder="Write your message here..." required></textarea>
+                        </div>
+                        <button type="submit" class="form-submit">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MAP SECTION -->
+<section class="map-section">
+    <div class="container">
+        <div class="section-header fade-up">
+            <div class="section-tag">Location</div>
+            <h2>Find <span>Us Here</span></h2>
+            <div class="divider"></div>
+        </div>
+        <div class="map-wrapper fade-up">
+            <div class="map-placeholder">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Babu Lal Yadav Inter College</h3>
+                <p>Gram Panchayat Road, Near Tehsil, Uttar Pradesh - 226001</p>
+                <a href="https://maps.google.com" target="_blank" style="display:inline-block;margin-top:15px;background:white;color:var(--primary);padding:10px 25px;border-radius:25px;text-decoration:none;font-weight:600;font-size:14px;transition:all 0.3s;" onmouseover="this.style.background='var(--secondary)';this.style.color='white'" onmouseout="this.style.background='white';this.style.color='var(--primary)'">
+                    <i class="fas fa-directions"></i> Get Directions
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-main">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="logo" style="margin-bottom:20px;display:inline-flex">
+                        <div class="logo-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h1>Babu Lal Yadav<br>Inter College</h1>
+                            <p>Excellence Since 1985</p>
+                        </div>
+                    </a>
+                    <p>Babu Lal Yadav Inter College is a premier educational institution dedicated to nurturing young minds with quality education, moral values, and holistic development since 1985.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-angle-right"></i> Home</a></li>
+                        <li><a href="#about"><i class="fas fa-angle-right"></i> About Us</a></li>
+                        <li><a href="#programs"><i class="fas fa-angle-right"></i> Programs</a></li>
+                        <li><a href="#faculty"><i class="fas fa-angle-right"></i> Faculty</a></li>
+                        <li><a href="#gallery"><i class="fas fa-angle-right"></i> Gallery</a></li>
+                        <li><a href="#events"><i class="fas fa-angle-right"></i> Events</a></li>
+                        <li><a href="#admission"><i class="fas fa-angle-right"></i> Admission</a></li>
+                        <li><a href="#contact"><i class="fas fa-angle-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Programs</h4>
+                    <ul class="footer-links">
+                        <li><a href="#programs"><i class="fas fa-angle-right"></i> Class 9th & 10th</a></li>
+                        <li><a href="#programs"><i class="fas fa-angle-right"></i> Science (PCM)</a></li>
+                        <li><a href="#programs"><i class="fas fa-angle-right"></i> Science (PCB)</a></li>
+                        <li><a href="#programs"><i class="fas fa-angle-right"></i> Commerce Stream</a></li>
+                        <li><a href="#programs"><i class="fas fa-angle-right"></i> Arts / Humanities</a></li>
+                        <li><a href="#programs"><i class="fas fa-angle-right"></i> Vocational Courses</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> NCC / NSS</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Babu Lal Yadav Inter College, Gram Panchayat Road, Uttar Pradesh - 226001</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+91 123 456 7890<br>+91 987 654 3210</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@blyic.edu.in<br>principal@blyic.edu.in</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Mon - Sat: 8:00 AM - 4:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <div class="footer-bottom-inner">
+                <p>&copy; 2024 <span>Babu Lal Yadav Inter College</span>. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<a href="#home" class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+</a>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    // PRELOADER
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => preloader.style.display = 'none', 500);
+        }, 2200);
+    });
+
+    // PARTICLES
+    function createParticles() {
+        const container = document.getElementById('particles');
+        const colors = ['rgba(255,111,0,0.4)', 'rgba(0,188,212,0.4)', 'rgba(255,255,255,0.2)', 'rgba(255,193,7,0.3)'];
+        for (let i = 0; i < 25; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 8 + 3;
+            p.style.cssText = `
+                width: ${size}px;
+                height: ${size}px;
+                left: ${Math.random() * 100}%;
+                background: ${colors[Math.floor(Math.random() * colors.length)]};
+                animation-duration: ${Math.random() * 12 + 8}s;
+                animation-delay: ${Math.random() * 8}s;
+            `;
+            container.appendChild(p);
+        }
+    }
+    createParticles();
+
+    // NAVBAR SCROLL
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+
+        // Back to top
+        const btn = document.getElementById('backToTop');
+        if (window.scrollY > 400) {
+            btn.classList.add('visible');
+        } else {
+            btn.classList.remove('visible');
+        }
+    });
+
+    // MOBILE NAV
+    function openMobileNav() {
+        document.getElementById('mobileNav').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+        document.getElementById('mobileNav').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeNav').addEventListener('click', closeMobileNav);
+
+    // SCROLL ANIMATIONS
+    const animatedElements = document.querySelectorAll('.fade-up, .fade-left, .fade-right');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.classList.add('visible');
+                }, i * 50);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    animatedElements.forEach(el => observer.observe(el));
+
+    // COUNTER ANIMATION
+    const counters = document.querySelectorAll('.counter');
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                counterObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => counterObserver.observe(counter));
+
+    function animateCounter(el) {
+        const target = parseInt(el.getAttribute('data-target'));
+        const duration = 2000;
+        const increment = target / (duration / 16);
+        let current = 0;
+
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                el.textContent = target.toLocaleString();
+                clearInterval(timer);
+            } else {
+                el.textContent = Math.floor(current).toLocaleString();
+            }
+        }, 16);
+    }
+
+    // TESTIMONIALS SLIDER
+    let slideIndex = 0;
+    const track = document.getElementById('testimonialTrack');
+
+    function slideTestimonials(dir) {
+        const cards = track.querySelectorAll('.testimonial-card');
+        const totalCards = cards.length;
+        const visibleCards = window.innerWidth < 768 ? 1 : 3;
+        const maxSlide = totalCards - visibleCards;
+
+        slideIndex = Math.max(0, Math.min(slideIndex + dir, maxSlide));
+        const cardWidth = cards[0].offsetWidth + 25;
+        track.style.transform = `translateX(-${slideIndex * cardWidth}px)`;
+    }
+
+    // Auto slide
+    setInterval(() => {
+        const cards = track.querySelectorAll('.testimonial-card');
+        const visibleCards = window.innerWidth < 768 ? 1 : 3;
+        if (slideIndex >= cards.length - visibleCards) {
+            slideIndex = -1;
+        }
+        slideTestimonials(1);
+    }, 4000);
+
+    // FORM SUBMISSION
+    function submitForm(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('.form-submit');
+        btn.innerHTML = '<i class="fas fa-check"></i> Enquiry Submitted!';
+        btn.style.background = 'linear-gradient(135deg, #2e7d32, #388e3c)';
+        btn.disabled = true;
+        setTimeout(() => {
+            btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Enquiry';
+            btn.style.background = '';
+            btn.disabled = false;
+            e.target.reset();
+        }, 3000);
+    }
+
+    function submitContact(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('.form-submit');
+        btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+        btn.style.background = 'linear-gradient(135deg, #2e7d32, #388e3c)';
+        btn.disabled = true;
+        setTimeout(() => {
+            btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+            btn.style.background = '';
+            btn.disabled = false;
+            e.target.reset();
+        }, 3000);
+    }
+
+    // ACTIVE NAV ON SCROLL
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 100;
+            if (window.scrollY >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+        document.querySelectorAll('.nav-links li a').forEach(link => {
+            link.style.color = '';
+            if (link.getAttribute('href') === `#${current}`) {
+                link.style.color = 'var(--primary)';
+            }
+        });
+    });
+</script>
+</body>
+</html>
